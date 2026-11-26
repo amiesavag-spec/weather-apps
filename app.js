@@ -61,8 +61,9 @@ function renderWeather(data) {
     `${Math.round(data.main.temp)}°C, feels like ${Math.round(data.main.feels_like)}°C`;
   document.querySelector("#description").textContent =
     data.weather[0].description;
-  document.querySelector("#weather-icon").textContent =
-    getWeatherIcon(data.weather[0].id);
+  document.querySelector("#weather-icon").textContent = getWeatherIcon(
+    data.weather[0].id,
+  );
 
   const details = document.querySelector("#details");
   const rows = [
@@ -101,3 +102,5 @@ if (lastCity) {
   cityInput.value = lastCity;
   form.requestSubmit();
 }
+
+// Service worker registration
